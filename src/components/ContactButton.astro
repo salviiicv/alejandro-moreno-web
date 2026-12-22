@@ -1,0 +1,87 @@
+---
+import { contactMessages, getWhatsAppUrl } from "../data/contact";
+
+interface Props {
+    label?: string;
+    message?: string;
+}
+
+const {
+    label = "Comienza hoy",
+    message = contactMessages.general,
+} = Astro.props;
+
+const whatsappUrl = getWhatsAppUrl(message);
+---
+
+<a
+    class="contact-button"
+    href={whatsappUrl ?? "#contacto"}
+    target={whatsappUrl ? "_blank" : undefined}
+    rel={whatsappUrl ? "noopener noreferrer" : undefined}
+>
+    <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+    >
+        <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9.1 9.1 0 0 1-3.7-.8L3 21l1.8-5.3A8.3 8.3 0 0 1 3.5 11 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5Z"
+        />
+    </svg>
+
+    {label}
+</a>
+
+<style>
+    .contact-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        max-width: 100%;
+        padding: 20px clamp(24px, 5vw, 42px);
+        background: var(--ink);
+        color: var(--paper);
+        border-radius: 100px;
+        font-family: var(--font-heading);
+        font-weight: 700;
+        font-size: 18px;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        box-shadow:
+            0 14px 34px rgba(10, 35, 35, 0.22),
+            0 0 0 4px rgba(0, 155, 158, 0.1);
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.3s ease,
+            background 0.25s ease;
+    }
+
+    .contact-button:hover {
+        transform: translateY(-3px);
+        background: var(--teal-dark);
+        box-shadow: 0 18px 40px rgba(0, 155, 158, 0.32);
+    }
+
+    .contact-button svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .contact-button {
+            transition: none;
+        }
+
+        .contact-button:hover {
+            transform: none;
+        }
+    }
+</style>

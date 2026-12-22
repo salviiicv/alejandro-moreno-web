@@ -1,0 +1,191 @@
+---
+import { methodComparison } from "../data/method";
+---
+
+<section
+    class="compare-section"
+    id="metodo"
+    aria-labelledby="method-title"
+>
+    <div class="wrap">
+        <div class="compare-head">
+            <h2 id="method-title">
+                Te explico la diferencia entre <em>mi método</em>
+                 y entrenar sin planificación
+            </h2>
+        </div>
+
+        <div class="compare-grid">
+            {
+                methodComparison.map((column) => (
+                    <article class:list={["compare-col", column.variant]}>
+                        <h3 class="compare-title">
+                            {column.title}
+                        </h3>
+
+                        <ul class="compare-items">
+                            {
+                                column.items.map((item) => (
+                                    <li class="compare-item">
+                                        <span
+                                            class="compare-mark"
+                                            aria-hidden="true"
+                                        >
+                                            {column.variant === "guided"
+                                                ? "✓"
+                                                : "×"}
+                                        </span>
+
+                                        <div>
+                                            <h4>{item.title}</h4>
+                                            <p>{item.description}</p>
+                                        </div>
+                                    </li>
+                                ))
+                            }
+                        </ul>
+                    </article>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .compare-section {
+        padding: 100px 0;
+        background: var(--paper-soft);
+    }
+
+    .compare-head {
+        max-width: 720px;
+        margin: 0 auto 56px;
+        text-align: center;
+    }
+
+    .compare-head h2 {
+        font-size: clamp(28px, 4vw, 40px);
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .compare-head h2 em {
+        display: inline-block;
+        color: var(--teal);
+        font-style: italic;
+        transform: skewX(-8deg);
+    }
+
+    .compare-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 960px;
+        margin: 0 auto;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 16px 32px rgba(10, 35, 35, 0.08);
+    }
+
+    .compare-col {
+        padding: 48px 40px;
+    }
+
+    .compare-col.independent {
+        background: var(--paper);
+        border-right: 1px solid var(--line);
+    }
+
+    .compare-col.guided {
+        background: var(--ink);
+        color: var(--paper);
+    }
+
+    .compare-title {
+        margin-bottom: 36px;
+        font-family: var(--font-heading);
+        font-size: 22px;
+        font-weight: 700;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    .independent .compare-title {
+        color: var(--ink-soft);
+    }
+
+    .guided .compare-title {
+        color: var(--mint);
+    }
+
+
+    .compare-items {
+        display: grid;
+        gap: 32px;
+        list-style: none;
+    }
+
+    .compare-item {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+    }
+
+    .compare-mark {
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .independent .compare-mark {
+        color: #b91c1c;
+        background: #fee2e2;
+    }
+
+    .guided .compare-mark {
+        color: var(--ink);
+        background: var(--mint);
+    }
+
+    .compare-item h4 {
+        margin-bottom: 8px;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .compare-item p {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    .independent .compare-item p {
+        color: var(--ink-soft);
+    }
+
+    .guided .compare-item p {
+        color: rgba(255, 255, 255, 0.75);
+    }
+
+    @media (max-width: 860px) {
+        .compare-section {
+            padding: 64px 0;
+        }
+
+        .compare-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .compare-col {
+            padding: 32px 24px;
+        }
+
+        .compare-col.independent {
+            border-right: none;
+            border-bottom: 1px solid var(--line);
+        }
+    }
+</style>

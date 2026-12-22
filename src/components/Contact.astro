@@ -1,0 +1,65 @@
+---
+import ContactButton from "./ContactButton.astro";
+import { getWhatsAppUrl } from "../data/contact";
+
+const whatsappAvailable = Boolean(getWhatsAppUrl());
+---
+
+<section class="final-section" id="contacto">
+    <div class="wrap">
+        <h2>¿Empezamos?</h2>
+
+        <p>
+            Escríbeme y agenda una llamada conmigo.
+            Hablemos de tus objetivos sin compromiso.
+        </p>
+
+        {whatsappAvailable ? (
+            <ContactButton label="Hablar por WhatsApp" />
+        ) : (
+            <p class="contact-unavailable">
+                El contacto por WhatsApp no está disponible
+                en este momento.
+            </p>
+        )}
+    </div>
+</section>
+
+<style>
+    .final-section {
+        padding: 48px 0 120px;
+        background: var(--paper);
+        text-align: center;
+    }
+
+    .final-section h2 {
+        margin-bottom: 20px;
+        font-size: clamp(32px, 5vw, 48px);
+        font-weight: 700;
+        line-height: 1.15;
+    }
+
+    .final-section p {
+        max-width: 460px;
+        margin: 0 auto 36px;
+        font-size: 17px;
+        line-height: 1.7;
+        color: var(--ink-soft);
+    }
+
+    .final-section .contact-unavailable {
+        margin-bottom: 0;
+        font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+        .final-section {
+            padding: 32px 0 80px;
+        }
+
+        .final-section p {
+            font-size: 15px;
+            margin-bottom: 28px;
+        }
+    }
+</style>

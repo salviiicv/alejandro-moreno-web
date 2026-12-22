@@ -1,0 +1,112 @@
+---
+import { services } from "../data/services";
+---
+
+<section class="services-section" id="servicios">
+    <div class="wrap">
+        <header class="section-head">
+            <span class="eyebrow">Especialidades</span>
+
+            <h2>Un enfoque para cada objetivo</h2>
+        </header>
+
+        <div class="services-grid">
+            {services.map((service) => (
+                <article class="service-card">
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                </article>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .services-section {
+        padding: 100px 0;
+        background: var(--paper-soft);
+    }
+
+    .section-head {
+        max-width: 560px;
+        margin-bottom: 48px;
+    }
+
+    .section-head .eyebrow {
+        color: var(--teal-dark);
+        font-size: 15px;
+        letter-spacing: 0.12em;
+    }
+
+    .section-head h2 {
+        margin-top: 12px;
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.15;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .service-card {
+        padding: 32px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card h3 {
+        margin-bottom: 12px;
+        font-size: 22px;
+        font-weight: 600;
+        text-transform: none;
+    }
+
+    .service-card p {
+        font-size: 15px;
+        line-height: 1.8;
+        color: var(--ink-soft);
+    }
+
+    .service-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px #00696b14;
+    }
+
+    .service-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    @media (max-width: 768px) {
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .service-card {
+            padding: 24px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .services-section {
+            padding: 64px 0;
+        }
+
+        .section-head {
+            margin-bottom: 32px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .service-card {
+            transition: none;
+        }
+
+        .service-card:hover {
+            transform: none;
+        }
+    }
+</style>

@@ -1,0 +1,245 @@
+---
+import { plans } from "../data/plans";
+import ContactButton from "./ContactButton.astro";
+---
+
+<section class="plans-section" id="como-trabajo">
+    <div class="wrap">
+        <header class="plans-head">
+            <span class="eyebrow">
+                Modalidades de entrenamiento
+            </span>
+
+            <h2>Elige cómo quieres <em>empezar</em></h2>
+
+            <p>
+                Entrena a tu ritmo o disfruta de sesiones
+                personalizadas en tu propio espacio.
+            </p>
+        </header>
+
+        <div class="plans-grid">
+            {plans.map((plan) => (
+                <article class:list={["plan-card", plan.variant]}>
+                    <span class="plan-badge">
+                        {plan.badge}
+                    </span>
+
+                    <h3>{plan.title}</h3>
+
+                    <p class="plan-desc">
+                        {plan.description}
+                    </p>
+
+                    <ul class="plan-features">
+                        {plan.features.map((feature) => (
+                            <li>
+                                <span class="feature-check" aria-hidden="true">
+                                    ✓
+                                </span>
+
+                                <span>
+                                    <strong>{feature.title}</strong>
+                                    {" "}{feature.description}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div class="plan-cta">
+                        <ContactButton
+                            label={plan.buttonLabel}
+                            message={plan.message}
+                        />
+                    </div>
+                </article>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .plans-section {
+        padding: 100px 0;
+        background: var(--paper-soft);
+    }
+
+    .plans-head {
+        max-width: 680px;
+        margin: 0 auto 56px;
+        text-align: center;
+    }
+
+    .plans-head .eyebrow {
+        color: var(--teal-dark);
+        font-size: 15px;
+        letter-spacing: 0.12em;
+    }
+
+    .plans-head h2 {
+        margin-top: 16px;
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.15;
+    }
+
+    .plans-head h2 em {
+        color: var(--teal-dark);
+        display: inline-block;
+        transform: skewX(-8deg);
+    }
+
+    .plans-head p {
+        margin-top: 14px;
+        color: var(--ink-soft);
+    }
+
+    .plans-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+        max-width: 960px;
+        margin: 0 auto;
+    }
+
+    .plan-card {
+        display: flex;
+        flex-direction: column;
+        padding: 40px 32px;
+        border-radius: 24px;
+        transition: transform 0.25s ease;
+    }
+
+    .plan-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .plan-card.online {
+        background: var(--paper);
+        border: 2px solid var(--line);
+        box-shadow: 0 16px 36px #0a23230f;
+    }
+
+    .plan-card.home {
+        background: var(--ink);
+        color: var(--paper);
+        border: 2px solid var(--teal);
+        box-shadow: 0 20px 44px #009b9e2e;
+    }
+
+    .plan-badge {
+        align-self: flex-start;
+        padding: 6px 14px;
+        margin-bottom: 20px;
+        border-radius: 100px;
+        font-family: var(--font-heading);
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+
+    .online .plan-badge {
+        background: #009b9e1f;
+        color: var(--teal-dark);
+    }
+
+    .home .plan-badge {
+        background: var(--mint);
+        color: var(--ink);
+    }
+
+    .plan-card h3 {
+        font-size: 28px;
+        line-height: 1.2;
+        margin-bottom: 12px;
+    }
+
+    .plan-desc {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 28px;
+        color: var(--ink-soft);
+    }
+
+    .home .plan-desc {
+        color: #c4d6d6;
+    }
+
+    .plan-features {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        list-style: none;
+        margin-bottom: 36px;
+    }
+
+    .plan-features li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .feature-check {
+        flex-shrink: 0;
+        color: var(--teal-dark);
+        font-weight: 800;
+    }
+
+    .home .feature-check {
+        color: var(--mint);
+    }
+
+    .plan-cta :global(.contact-button) {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .home .plan-cta :global(.contact-button) {
+        background: var(--mint);
+        color: var(--ink);
+    }
+
+    .home .plan-cta :global(.contact-button:hover) {
+        background: var(--paper);
+    }
+
+    .home .plan-cta :global(.contact-button:focus-visible) {
+        outline-color: var(--mint);
+    }
+
+    @media (max-width: 860px) {
+        .plans-grid {
+            grid-template-columns: 1fr;
+            max-width: 540px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .plans-section {
+            padding: 64px 0;
+        }
+
+        .plan-card {
+            padding: 28px 20px;
+        }
+
+        .plans-head {
+            margin-bottom: 32px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .plan-card {
+            transition: none;
+        }
+
+        .plan-card:hover {
+            transform: none;
+        }
+    }
+</style>

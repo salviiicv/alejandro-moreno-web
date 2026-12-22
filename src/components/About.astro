@@ -1,0 +1,167 @@
+---
+import { Image } from "astro:assets";
+import alejandroPhoto from "../assets/alejandro-moreno.jpg";
+---
+
+<section class="about-section" id="sobre-mi">
+    <div class="wrap about-grid">
+        <div class="about-visual">
+            <Image
+                src={alejandroPhoto}
+                alt="Alejandro Moreno, entrenador personal"
+                width={800}
+                format="webp"
+                loading="lazy"
+                decoding="async"
+            />
+        </div>
+
+        <div class="about-text">
+            <h2>Conóceme</h2>
+
+            <h3>
+                Mejora tu vida y disfruta del proceso
+                con un profesional a tu lado.
+            </h3>
+
+            <p>
+                Soy <strong>Alejandro Moreno</strong>.
+                Técnico Superior en Acondicionamiento Físico
+                (TSAF) y estudiante de Ciencias del Deporte
+                (CAFYD).
+            </p>
+
+            <p>
+                Soy un apasionado del ejercicio físico con
+                un objetivo claro: ayudarte a incorporar
+                el deporte a tu estilo de vida.
+            </p>
+
+            <p>
+                Mi enfoque se basa en entrenamientos
+                personalizados, adaptados a tus necesidades,
+                tus objetivos y tu disponibilidad.
+            </p>
+
+            <p>
+                El objetivo no es solo que entrenes hoy,
+                sino <strong>darte las herramientas</strong>
+                para construir hábitos duraderos.
+            </p>
+
+            <div class="cred-row">
+                <div class="cred">
+                    <span class="stat-num">TSAF</span>
+                    <span class="stat-label">
+                        Técnico Superior
+                    </span>
+                </div>
+
+                <div class="cred">
+                    <span class="stat-num">CAFYD</span>
+                    <span class="stat-label">
+                        Ciencias del Deporte
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .about-section {
+        padding: 100px 0;
+        background: var(--paper);
+    }
+
+    .about-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 64px;
+        align-items: center;
+    }
+
+    .about-visual {
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+        border-radius: 18px;
+        background: var(--paper-soft);
+    }
+
+    .about-visual :global(img) {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+    }
+
+    .about-text h2 {
+        font-size: clamp(32px, 5vw, 44px);
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 12px;
+    }
+
+    .about-text h3 {
+        font-size: 19px;
+        font-weight: 600;
+        color: var(--teal-dark);
+        margin-bottom: 24px;
+        text-transform: none;
+    }
+
+    .about-text p {
+        font-size: 16px;
+        color: var(--ink-soft);
+        line-height: 1.8;
+        margin-bottom: 18px;
+    }
+
+    .about-text strong {
+        color: var(--ink);
+    }
+
+    .cred-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        margin-top: 32px;
+    }
+
+    .cred {
+        padding-left: 14px;
+        border-left: 3px solid var(--mint);
+    }
+
+    .stat-num {
+        display: block;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--teal-dark);
+    }
+
+    .stat-label {
+        font-size: 13px;
+        color: var(--ink-soft);
+    }
+
+    @media (max-width: 900px) {
+        .about-grid {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        .about-visual {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .about-section {
+            padding: 64px 0;
+        }
+    }
+</style>

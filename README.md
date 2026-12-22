@@ -1,6 +1,6 @@
 # Alejandro Moreno Web
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Version](https://img.shields.io/badge/version-0.2.0-blue)
 ![Framework](https://img.shields.io/badge/framework-Astro-purple)
 ![Language](https://img.shields.io/badge/language-TypeScript-green)
 ![Platform](https://img.shields.io/badge/platform-Web-orange)
@@ -13,6 +13,36 @@ developed with Astro, TypeScript and modular CSS.
 The project focuses on transforming an existing website
 into a maintanable, component-based architecture with
 an emphasis on performance, accessibility and reliability.
+
+## Features
+
+### Website Architecture
+
+- Reusable Astro components
+- Shared layout and global design system.
+- Modular component styles.
+- Centralized TypeScript content management.
+- Locally hosted typography.
+
+### Website Content
+
+- Responsive navigation.
+- Hero section.
+- Training methodology and specialties.
+- Client testimonials.
+- Personal introduction.
+- Online and home training plans.
+- Assessment and contact sections.
+- Footer and mobile contact button.
+
+### Functionality
+
+- WhatsApp contact integration.
+- Configurable contact messages.
+- Click-to-load YouTube video embeds.
+- Optimized WebP image generation.
+- Initial responsive layouts.
+- Reduced-motion support in selected components.
 
 ## Technology Stack
 
@@ -36,6 +66,22 @@ Install the project dependencies:
 ```bash
 npm ci
 ```
+
+## Configuration
+
+The project uses environment variables for contact
+configuration.
+
+On a fresh installation, create a local `.env` file
+from the provided `.env.example` template.
+
+| Variable | Description |
+| PUBLIC_WHATSAPP_NUMBER | International WhatsApp number using digits only |
+
+The local environment file is excluded from Git.
+
+The configured contact number is public information
+and is included in the generated contact links.
 
 ## Usage
 
@@ -63,10 +109,71 @@ Preview the production build:
 npm run preview
 ```
 
-## Security
+## Project Structure
+
+```text
+alejandro-moreno-web/
+├── docs/
+│   └── dependency-audit.md
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── About.astro
+│   │   ├── Contact.astro
+│   │   ├── ContactButton.astro
+│   │   ├── Footer.astro
+│   │   ├── Hero.astro
+│   │   ├── Icon.astro
+│   │   ├── Method.astro
+│   │   ├── Navbar.astro
+│   │   ├── Offer.astro
+│   │   ├── Plans.astro
+│   │   ├── Problems.astro
+│   │   ├── SectionDivider.astro
+│   │   ├── Services.astro
+│   │   ├── StickyContact.astro
+│   │   ├── Testimonials.astro
+│   │   └── VideoEmbed.astro
+│   ├── data/
+│   │   ├── contact.ts
+│   │   ├── method.ts
+│   │   ├── navigation.ts
+│   │   ├── plans.ts
+│   │   ├── problems.ts
+│   │   ├── services.ts
+│   │   └── testimonials.ts
+│   ├── layouts/
+│   │   └── BaseLayout.astro
+│   ├── pages/
+│   │   └── index.astro
+│   ├── scripts/
+│   │   ├── navigation.ts
+│   │   └── video-embed.ts
+│   ├── styles/
+│   │   └── global.css
+│   └── env.d.ts
+├── .env.example
+├── .gitignore
+├── package-lock.json
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
+## Security and Limitations
 
 Dependency audit findings are documented in the
 [Dependency Audit](docs/dependency-audit.md).
+
+External video content is loaded after user interaction.
+
+The current version represents the initial component
+migration and is not intended for production deployment.
+
+Visual refinement, accessibility validation, privacy
+documentation and dependency security review remain
+pending.
 
 ## Roadmap
 
@@ -77,12 +184,17 @@ Dependency audit findings are documented in the
 - [x] Local font integration.
 - [x] Static analysis.
 - [x] Production build validation.
-- [ ] Component-based website migration.
-- [ ] Interactive functionality.
+- [x] Component-based website migration.
+- [x] Centralized contact management.
+- [x] WhatsApp contact integration.
+- [x] Image optimization.
+- [x] Click-to-load video integration.
+- [ ] Interactive functionality and animations.
 - [ ] Responsive design and accessibility.
 - [ ] SEO and security improvements.
 - [ ] Automated testing.
 - [ ] Continuous integration.
+- [ ] Technical documentation.
 - [ ] Production deployment.
 
 ## Author

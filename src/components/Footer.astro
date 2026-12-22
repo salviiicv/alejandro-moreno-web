@@ -1,0 +1,51 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+    <div class="wrap">
+        <p>
+            © {year} Alejandro Moreno · Entrenador Personal · TSAF
+        </p>
+
+        <p class="footer-credit">
+            Developed by
+            <a
+                href="https://github.com/salviiicv"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                salviiicv
+            </a>
+        </p>
+    </div>
+</footer>
+
+<style>
+    .site-footer {
+        padding: 32px 0;
+        border-top: 1px solid var(--line);
+        background: var(--paper);
+        text-align: center;
+    }
+
+    .site-footer p {
+        font-size: 13px;
+        line-height: 1.8;
+        color: var(--ink-soft);
+    }
+
+    .site-footer .footer-credit {
+        margin-top: 8px;
+        font-size: 11px;
+    }
+
+    .footer-credit a {
+        color: var(--teal-dark);
+        font-weight: 600;
+    }
+
+    .footer-credit a:hover {
+        text-decoration: underline;
+    }
+</style>
