@@ -8,7 +8,7 @@ import { methodComparison } from "../data/method";
     aria-labelledby="method-title"
 >
     <div class="wrap">
-        <div class="compare-head">
+        <div class="compare-head" data-reveal="up">
             <h2 id="method-title">
                 Te explico la diferencia entre <em>mi método</em>
                  y entrenar sin planificación
@@ -18,7 +18,10 @@ import { methodComparison } from "../data/method";
         <div class="compare-grid">
             {
                 methodComparison.map((column) => (
-                    <article class:list={["compare-col", column.variant]}>
+                    <article
+                        class:list={["compare-col", column.variant]}
+                        data-reveal={column.variant === "independent" ? "left" : "right"}
+                    >
                         <h3 class="compare-title">
                             {column.title}
                         </h3>

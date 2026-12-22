@@ -5,7 +5,11 @@ import alejandroPhoto from "../assets/alejandro-moreno.jpg";
 
 <section class="about-section" id="sobre-mi">
     <div class="wrap about-grid">
-        <div class="about-visual">
+        <div
+            class="about-visual"
+            data-reveal="left"
+            data-parallax
+        >
             <Image
                 src={alejandroPhoto}
                 alt="Alejandro Moreno, entrenador personal"
@@ -16,7 +20,7 @@ import alejandroPhoto from "../assets/alejandro-moreno.jpg";
             />
         </div>
 
-        <div class="about-text">
+        <div class="about-text" data-reveal="right">
             <h2>Conóceme</h2>
 
             <h3>
@@ -164,4 +168,15 @@ import alejandroPhoto from "../assets/alejandro-moreno.jpg";
             padding: 64px 0;
         }
     }
+
+    @media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+        .about-visual.parallax-active :global(img) {
+            transform: translateY(var(--parallax-y, 0px)) scale(1.14);
+            will-change: transform;
+        }
+    }
 </style>
+
+<script>
+    import "../scripts/parallax";
+</script>

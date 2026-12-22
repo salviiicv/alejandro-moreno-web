@@ -1,6 +1,6 @@
 # Alejandro Moreno Web
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![Version](https://img.shields.io/badge/version-0.3.0-blue)
 ![Framework](https://img.shields.io/badge/framework-Astro-purple)
 ![Language](https://img.shields.io/badge/language-TypeScript-green)
 ![Platform](https://img.shields.io/badge/platform-Web-orange)
@@ -43,6 +43,17 @@ an emphasis on performance, accessibility and reliability.
 - Optimized WebP image generation.
 - Initial responsive layouts.
 - Reduced-motion support in selected components.
+
+### Interactivity and Animations
+
+- Dynamic navigation on scroll.
+- Active section highlighting.
+- Accessible current-section indicators.
+- Reading progress bar.
+- Reusable scroll-triggered animations.
+- Subtle desktop image parallax.
+- Reduced-motion preference support.
+- Frame-scheduled scroll updated.
 
 ## Technology Stack
 
@@ -130,6 +141,7 @@ alejandro-moreno-web/
 │   │   ├── Offer.astro
 │   │   ├── Plans.astro
 │   │   ├── Problems.astro
+│   │   ├── ScrollProgress.astro
 │   │   ├── SectionDivider.astro
 │   │   ├── Services.astro
 │   │   ├── StickyContact.astro
@@ -149,8 +161,12 @@ alejandro-moreno-web/
 │   │   └── index.astro
 │   ├── scripts/
 │   │   ├── navigation.ts
+│   │   ├── parallax.ts
+│   │   ├── reveal.ts
+│   │   ├── scroll-progress.ts
 │   │   └── video-embed.ts
 │   ├── styles/
+│   │   ├── animations.css
 │   │   └── global.css
 │   └── env.d.ts
 ├── .env.example
@@ -189,7 +205,9 @@ pending.
 - [x] WhatsApp contact integration.
 - [x] Image optimization.
 - [x] Click-to-load video integration.
-- [ ] Interactive functionality and animations.
+- [x] Interactive functionality and animations.
+- [x] Reading progress and active session navigation.
+- [x] Scroll-triggered animations and image parallax.
 - [ ] Responsive design and accessibility.
 - [ ] SEO and security improvements.
 - [ ] Automated testing.

@@ -5,7 +5,7 @@ import { testimonials } from "../data/testimonials";
 
 <section class="cases-section" id="casos-de-exito">
     <div class="wrap">
-        <div class="cases-head">
+        <div class="cases-head" data-reveal="up">
             <span class="eyebrow">Experiencias de clientes</span>
 
             <h2>El estilo de vida que estás buscando</h2>
@@ -18,7 +18,7 @@ import { testimonials } from "../data/testimonials";
 
         <div class="cases-grid">
             {testimonials.map((testimonial) => (
-                <article class="case-card">
+                <article class="case-card" data-reveal="up">
                     <div class="case-label">
                         Experiencia de {testimonial.name}
                     </div>

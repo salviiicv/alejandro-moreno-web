@@ -5,7 +5,7 @@ import ContactButton from "./ContactButton.astro";
 
 <section class="plans-section" id="como-trabajo">
     <div class="wrap">
-        <header class="plans-head">
+        <header class="plans-head" data-reveal="up">
             <span class="eyebrow">
                 Modalidades de entrenamiento
             </span>
@@ -20,7 +20,10 @@ import ContactButton from "./ContactButton.astro";
 
         <div class="plans-grid">
             {plans.map((plan) => (
-                <article class:list={["plan-card", plan.variant]}>
+                <article
+                    class:list={["plan-card", plan.variant]}
+                    data-reveal={plan.variant === "online" ? "left" : "right"}
+                >
                     <span class="plan-badge">
                         {plan.badge}
                     </span>

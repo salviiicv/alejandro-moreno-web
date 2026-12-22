@@ -9,7 +9,7 @@ import Icon from "./Icon.astro";
     aria-labelledby="problems-title"
 >
     <div class="wrap">
-        <div class="pain-head">
+        <div class="pain-head" data-reveal="up">
             <span class="eyebrow">¿Te suena familiar?</span>
 
             <h2 id="problems-title">
@@ -20,7 +20,7 @@ import Icon from "./Icon.astro";
         <div class="pain-grid">
             {
                 problems.map((problem) => (
-                    <article class="pain-card">
+                    <article class="pain-card" data-reveal="up">
                         <span class="pain-icon">
                             <Icon name={problem.icon} size={36} />
                         </span>
@@ -32,7 +32,7 @@ import Icon from "./Icon.astro";
             }
         </div>
 
-        <div class="pain-conclusion">
+        <div class="pain-conclusion" data-reveal="up">
             <p>
                 No todos los planes se adaptan a tu vida.
                 Encuentra una forma de entrenar que encaje contigo.

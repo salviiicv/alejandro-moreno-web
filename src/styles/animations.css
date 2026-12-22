@@ -1,0 +1,39 @@
+@keyframes reveal-in {
+    from {
+        opacity: 0;
+        translate: var(--reveal-x, 0px) var(--reveal-y, 24px);
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .reveal-in {
+        animation: reveal-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .reveal-in[data-reveal="left"] {
+        --reveal-x: -24px;
+        --reveal-y: 0px;
+    }
+
+    .reveal-in[data-reveal="right"] {
+        --reveal-x: 24px;
+        --reveal-y: 0px;
+    }
+
+    .reveal-in:focus-within {
+        animation: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .reveal-in[data-reveal="left"],
+    .reveal-in[data-reveal="right"] {
+        --reveal-x: 0px;
+        --reveal-y: 24px;
+    }
+}

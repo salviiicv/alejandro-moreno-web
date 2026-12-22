@@ -41,3 +41,80 @@ if (navToggle && navLinks) {
         }
     });
 }
+
+const mainNav = document.querySelector<HTMLElement>("#main-nav");
+
+if (mainNav) {
+    const updateNavigation = (): void => {
+        mainNav.classList.toggle(
+            "scrolled",
+            window.scrollY > 20
+        );
+    };
+
+    window.addEventListener("scroll", updateNavigation, {
+        passive: true
+    });
+
+    updateNavigation();
+}
+
+const sectionLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("#nav-links .nav-link")
+).flatMap((link) => {
+    const href = link.getAttribute("href");
+
+    if (!href?.startsWith("#")) {
+        return [];
+    }
+
+    const section = document.getElementById(href.slice(1));
+
+    return section ? [{ link, section }] : [];
+});
+
+const updateActiveSection = (): void => {
+    const activationLine =
+        (mainNav?.getBoundingClientRect().bottom ?? 0) + 32;
+
+    const current = sectionLinks.find(({ section }) => {
+        const { top, bottom } = section.getBoundingClientRect();
+
+        return top <= activationLine && bottom > activationLine;
+    });
+
+    sectionLinks.forEach(({ link }) => {
+        const isActive = link === current?.link;
+
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+            link.setAttribute("aria-current", "location");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+};
+
+let updatePending = false;
+
+const scheduleActiveSectionUpdate = (): void => {
+    if (updatePending) {
+        return;
+    }
+
+    updatePending = true;
+
+    requestAnimationFrame(() => {
+        updatePending = false;
+        updateActiveSection();
+    });
+};
+
+window.addEventListener("scroll", scheduleActiveSectionUpdate, {
+    passive: true
+});
+
+window.addEventListener("resize", scheduleActiveSectionUpdate);
+
+updateActiveSection();
