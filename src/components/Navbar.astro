@@ -8,20 +8,6 @@ import { navigationLinks } from "../data/navigation";
             ALEJANDRO<span>.</span>MORENO
         </a>
 
-        <div class="nav-links" id="nav-links">
-            {
-                navigationLinks.map((link) => (
-                    <a class="nav-link" href={link.href}>
-                        {link.label}
-                    </a>
-                ))
-            }
-        </div>
-
-        <a class="nav-cta" href="#contacto">
-            Comienza hoy
-        </a>
-
         <button
             class="nav-toggle"
             id="nav-toggle"
@@ -44,6 +30,23 @@ import { navigationLinks } from "../data/navigation";
                 />
             </svg>
         </button>
+
+        <div class="nav-links" id="nav-links">
+            {
+                navigationLinks.map((link) => (
+                    <a class="nav-link" href={link.href}>
+                        {link.label}
+                    </a>
+                ))
+            }
+            <a class="nav-link nav-contact-mobile" href="#contacto">
+                Contacto
+            </a>
+        </div>
+
+        <a class="nav-cta" href="#contacto">
+            Comienza hoy
+        </a>
     </div>
 </nav>
 
@@ -58,7 +61,7 @@ import { navigationLinks } from "../data/navigation";
         transition: background 0.35s ease, box-shadow 0.35s ease;
     }
 
-    nav .scrolled {
+    nav.scrolled {
         background: rgba(255, 255, 255, 0.92);
         box-shadow: 0 10px 30px rgba(10, 35, 35, 0.06);
     }
@@ -113,7 +116,7 @@ import { navigationLinks } from "../data/navigation";
 
     .nav-link.active {
         color: var(--paper);
-        background: var(--teal);
+        background: var(--teal-dark);
         box-shadow: 0 4px 14px rgba(0, 155, 158, 0.28);
     }
 
@@ -135,6 +138,10 @@ import { navigationLinks } from "../data/navigation";
     }
 
     .nav-toggle {
+        display: none;
+    }
+
+    .nav-contact-mobile {
         display: none;
     }
 
@@ -179,6 +186,9 @@ import { navigationLinks } from "../data/navigation";
             pointer-events: none;
             transform: translateY(-10px) scale(0.98);
             transition: opacity 0.25s ease, transform 0.25s ease;
+            max-height: calc(100dvh - 100px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
         .nav-links.open {
@@ -191,6 +201,60 @@ import { navigationLinks } from "../data/navigation";
         .nav-link {
             padding: 11px 16px;
             font-size: 14px;
+        }
+
+        .nav-contact-mobile {
+            display: block;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        nav:not(.nav-ready) {
+            position: relative;
+        }
+
+        nav:not(.nav-ready) .wrap {
+            height: auto;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+
+        nav:not(.nav-ready) .nav-toggle {
+            display: none;
+        }
+
+        nav:not(.nav-ready) .nav-links {
+            position: static;
+            width: 100%;
+            max-height: none;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: none;
+            transition: none;
+            box-shadow: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        nav,
+        nav .wrap,
+        .nav-link,
+        .nav-links,
+        .nav-cta {
+            transition: none;
+        }
+
+        .nav-cta:hover {
+            transform: none;
         }
     }
 </style>

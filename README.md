@@ -1,6 +1,6 @@
 # Alejandro Moreno Web
 
-![Version](https://img.shields.io/badge/version-0.3.0-blue)
+![Version](https://img.shields.io/badge/version-0.4.0-blue)
 ![Framework](https://img.shields.io/badge/framework-Astro-purple)
 ![Language](https://img.shields.io/badge/language-TypeScript-green)
 ![Platform](https://img.shields.io/badge/platform-Web-orange)
@@ -54,6 +54,19 @@ an emphasis on performance, accessibility and reliability.
 - Subtle desktop image parallax.
 - Reduced-motion preference support.
 - Frame-scheduled scroll updated.
+
+### Visual Refinement and Accessibility
+
+- Optimized local video thumbnails.
+- Redesigned testimonial cards.
+- Progressive enhancement for video playback.
+- Navigation fallback without JavaScript.
+- Accessible skip-to-content link.
+- Improved keyboard navigation.
+- Responsible layout validation.
+- Color contrast review.
+- Custom SVG favicon.
+- Typography and spacing refinements.
 
 ## Technology Stack
 
@@ -125,10 +138,17 @@ npm run preview
 ```text
 alejandro-moreno-web/
 ├── docs/
+│   ├── accessibility-review.md
 │   └── dependency-audit.md
 ├── public/
+│   └── favicon.svg
 ├── src/
 │   ├── assets/
+│   │   ├── alejandro-moreno.jpg
+│   │   └── testimonials/
+│   │       ├── ale.jpg
+│   │       ├── mario.jpg
+│   │       └── pilar.jpg
 │   ├── components/
 │   │   ├── About.astro
 │   │   ├── Contact.astro
@@ -183,13 +203,19 @@ Dependency audit findings are documented in the
 [Dependency Audit](docs/dependency-audit.md).
 
 External video content is loaded after user interaction.
+Video thumbnails are hosted locally.
 
-The current version represents the initial component
-migration and is not intended for production deployment.
+Manual accessibility validation is documented in the
+[Accessbility Review](docs/accessibility-review.md)
 
-Visual refinement, accessibility validation, privacy
-documentation and dependency security review remain
-pending.
+The review does not constitute a complete WCAG
+compliance assessment.
+
+SEO, privacy, dependency security review and automated
+accessibility testing remain pending.
+
+The current version is not intended for production
+deployment.
 
 ## Roadmap
 
@@ -208,7 +234,12 @@ pending.
 - [x] Interactive functionality and animations.
 - [x] Reading progress and active session navigation.
 - [x] Scroll-triggered animations and image parallax.
-- [ ] Responsive design and accessibility.
+- [x] Visual refinement.
+- [x] Redesigned video preview.
+- [x] Responsive design and manual accessibility validation.
+- [x] Progressive enhancement.
+- [x] Custom favicon.
+- [ ] Automated accessibility testing.
 - [ ] SEO and security improvements.
 - [ ] Automated testing.
 - [ ] Continuous integration.

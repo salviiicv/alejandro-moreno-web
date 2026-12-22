@@ -73,3 +73,27 @@ section {
         scroll-behavior: auto;
     }
 }
+
+.skip-link {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    z-index: 100;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 24px;
+    background: var(--ink);
+    color: var(--mint);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 8px 24px #0a232333;
+    transform: translate(-50%, calc(-100% - 24px));
+}
+
+.skip-link:focus {
+    transform: translate(-50%, 0);
+    outline: 3px solid var(--teal-dark);
+    outline-offset: 3px;
+}

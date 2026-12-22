@@ -1,7 +1,12 @@
+import pilarPoster from "../assets/testimonials/pilar.jpg";
+import alePoster from "../assets/testimonials/ale.jpg";
+import marioPoster from "../assets/testimonials/mario.jpg";
+
 export const testimonials = [
     {
         name: "Pilar",
         videoId: "WOeQGXJ-6vk",
+        poster: pilarPoster,
         title: "Adaptación a cualquier nivel",
         rating: 5,
         quote:
@@ -10,6 +15,7 @@ export const testimonials = [
     {
         name: "Ale",
         videoId: "yhu0GF8X5W8",
+        poster: alePoster,
         title: "Adaptación y versatilidad",
         rating: 5,
         quote:
@@ -18,6 +24,7 @@ export const testimonials = [
     {
         name: "Mario",
         videoId: "8l1exzXQM-Y",
+        poster: marioPoster,
         title: "Motivación y gran ambiente",
         rating: 5,
         quote:

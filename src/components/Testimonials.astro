@@ -14,18 +14,19 @@ import { testimonials } from "../data/testimonials";
                 Conoce de primera mano las experiencias
                 de otros clientes.
             </p>
+
+            <p class="video-privacy">
+                Los vídeos se conectan con YouTube al reproducirlos.
+            </p>
         </div>
 
         <div class="cases-grid">
             {testimonials.map((testimonial) => (
                 <article class="case-card" data-reveal="up">
-                    <div class="case-label">
-                        Experiencia de {testimonial.name}
-                    </div>
-
                     <VideoEmbed
                         videoId={testimonial.videoId}
                         title={`Experiencia de ${testimonial.name}`}
+                        poster={testimonial.poster}
                     />
 
                     <div class="review-box">
@@ -89,6 +90,11 @@ import { testimonials } from "../data/testimonials";
         font-size: 16px;
     }
 
+    .cases-head .video-privacy {
+        margin-top: 8px;
+        font-size: 12px;
+    }
+
     .cases-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -98,28 +104,21 @@ import { testimonials } from "../data/testimonials";
     .case-card {
         display: flex;
         flex-direction: column;
-        gap: 16px;
-        padding: 20px;
-        background: var(--paper-soft);
+        min-width: 0;
+        overflow: hidden;
+        background: var(--paper);
         border: 1px solid var(--line);
-        border-radius: 20px;
-        box-shadow: 0 8px 24px #0a232308;
+        border-radius: 18px;
+        box-shadow: 0 8px 28px #0a23230e;
     }
 
-    .case-label {
-        font-family: var(--font-heading);
-        font-size: 19px;
-        font-weight: 600;
-        text-transform: uppercase;
-        color: var(--teal-dark);
+    .case-card :global(.video-embed) {
+        border-radius: 0;
     }
 
     .review-box {
         flex: 1;
-        padding: 18px;
-        background: var(--paper);
-        border: 1px solid var(--line);
-        border-radius: 12px;
+        padding: 22px;
     }
 
     .review-header {
@@ -127,15 +126,16 @@ import { testimonials } from "../data/testimonials";
         justify-content: space-between;
         align-items: flex-start;
         gap: 12px;
-        margin-bottom: 14px;
+        margin-bottom: 16px;
     }
 
     .review-title {
         font-family: var(--font-body);
-        font-size: 15px;
+        font-size: 16px;
         font-weight: 800;
         line-height: 1.4;
         text-transform: none;
+        letter-spacing: 0;
     }
 
     .review-stars {
@@ -149,6 +149,7 @@ import { testimonials } from "../data/testimonials";
         font-size: 13px;
         font-weight: 700;
         color: var(--ink-soft);
+        white-space: nowrap;
     }
 
     .review-text {
@@ -170,12 +171,12 @@ import { testimonials } from "../data/testimonials";
             padding: 64px 0;
         }
 
-        .case-card {
-            padding: 16px;
-        }
-
         .cases-head {
             margin-bottom: 32px;
+        }
+
+        .review-box {
+            padding: 20px;
         }
     }
 </style>

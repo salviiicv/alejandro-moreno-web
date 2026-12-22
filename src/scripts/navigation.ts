@@ -40,6 +40,8 @@ if (navToggle && navLinks) {
             setMenuOpen(false);
         }
     });
+
+    navToggle.closest("nav")?.classList.add("nav-ready");
 }
 
 const mainNav = document.querySelector<HTMLElement>("#main-nav");
