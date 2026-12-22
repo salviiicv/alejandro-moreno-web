@@ -22,3 +22,14 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Additional environment files
+.env.*
+!.env.example
+
+# Automated testing reports
+playwright-report/
+test-results/
+
+# Windows-specific files
+Thumbs.db
