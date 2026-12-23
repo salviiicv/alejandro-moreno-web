@@ -33,3 +33,6 @@ test-results/
 
 # Windows-specific files
 Thumbs.db
+
+# Vercel local configuration
+.vercel/
