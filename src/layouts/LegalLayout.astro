@@ -1,0 +1,105 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import { siteConfig } from "../data/site";
+
+interface Props {
+    title: string;
+    description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout
+    title={`${title} | ${siteConfig.name}`}
+    description={description}
+>
+    <main id="inicio" tabindex="-1" class="legal-page">
+        <div class="wrap legal-container">
+            <a href="/" class="back-link">
+                ← Volver al inicio
+            </a>
+
+            <h1>{title}</h1>
+
+            <aside class="draft-notice">
+                Documento provisional pendiente de revisión.
+            </aside>
+
+            <div class="legal-content">
+                <slot />
+            </div>
+        </div>
+    </main>
+</BaseLayout>
+
+<style>
+    .legal-page {
+        min-height: 100vh;
+        padding: 64px 0 96px;
+        background: var(--paper-soft);
+    }
+
+    .legal-container {
+        max-width: 860px;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: 32px;
+        color: var(--teal-dark);
+        font-weight: 700;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+
+    h1 {
+        font-size: clamp(36px, 6vw, 56px);
+        line-height: 1.15;
+        margin-bottom: 24px;
+    }
+
+    .draft-notice {
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        background: #fef3c7;
+        color: #92400e;
+        border-radius: 12px;
+        font-size: 14px;
+    }
+
+    .legal-content {
+        padding: clamp(24px, 5vw, 48px);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+    }
+
+    .legal-content :global(h2) {
+        font-size: 24px;
+        margin-bottom: 16px;
+    }
+
+    .legal-content :global(h2:not(:first-child)) {
+        margin-top: 40px;
+    }
+
+    .legal-content :global(p) {
+        margin-bottom: 16px;
+        line-height: 1.8;
+        color: var(--ink-soft);
+    }
+
+    .legal-content :global(ul) {
+        padding-left: 24px;
+        margin-bottom: 16px;
+        line-height: 1.8;
+    }
+
+    .legal-content :global(a) {
+        color: var(--teal-dark);
+        text-decoration: underline;
+    }
+</style>

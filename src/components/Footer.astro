@@ -8,6 +8,12 @@ const year = new Date().getFullYear();
             © {year} Alejandro Moreno · Entrenador Personal · TSAF
         </p>
 
+        <nav class="footer-legal" aria-label="Información Legal">
+            <a href="/aviso-legal/">Aviso legal</a>
+            <a href="/privacidad/">Privacidad</a>
+            <a href="/cookies/">Cookies</a>
+        </nav>
+
         <p class="footer-credit">
             Developed by{" "}
             <a
@@ -46,6 +52,27 @@ const year = new Date().getFullYear();
     }
 
     .footer-credit a:hover {
+        text-decoration: underline;
+    }
+
+    .footer-legal {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 24px;
+        margin-top: 12px;
+    }
+
+    .footer-legal a {
+        padding: 4px 0;
+        color: var(--ink-soft);
+        font-size: 12px;
+        font-weight: 600;
+        transition: color 0.25s ease;
+    }
+
+    .footer-legal a:hover {
+        color: var(--teal-dark);
         text-decoration: underline;
     }
 </style>

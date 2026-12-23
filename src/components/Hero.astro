@@ -1,6 +1,8 @@
 ---
 import ContactButton from "./ContactButton.astro";
 
+import { siteConfig } from "../data/site";
+
 const highlights = [
     "100% planes a medida",
     "Desde 15 min · 3 veces/semana",
@@ -20,9 +22,9 @@ const highlights = [
         </h1>
 
         <p class="hero-description">
-            Entrenamiento personal a domicilio y online, adaptado a tu
-            objetivo: estética, salud o rendimiento. Sin fórmulas
-            genéricas, con seguimiento real.
+            Entrenamiento personal a domicilio en {" "}
+            {siteConfig.serviceAreas.join(", ")}, y asesoría online.
+            Planes adaptados a tus objetivos, con seguimiento personalizado.
         </p>
 
         <ContactButton />

@@ -26,3 +26,34 @@ security audit before production deployment.
 - GHSA-4x64-245j-54h4
 - GHSA-2xp8-p559-r942
 - GHSA-9j36-46c5-8qff
+
+## Dependency Audit Update - 2026-12-23
+
+The dependency audit currently reports five vulnerabilities:
+
+- Three moderate severity vulnerabilities.
+- Two high severity vulnerabilities.
+
+Affected transitive dependencies include:
+
+- css-what 7.0.0.
+- domutils 3.2.2.
+
+The latest available Astro and SVGO versiones still
+depend on affected dependency versions.
+
+Forced dependency overrides and automatic major
+version downgrades have not been applied to avoid
+introducing unverified compatibility issues.
+
+### Mitigation
+
+- Continue development in a controlled local environment.
+- Process only trusted project assets and content.
+- Monitor upstream security updates.
+- Repeat dependency audits before production deployment.
+
+### Status
+
+Unresolved. Production deployment requires an
+additional security review.

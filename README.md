@@ -1,6 +1,6 @@
 # Alejandro Moreno Web
 
-![Version](https://img.shields.io/badge/version-0.4.0-blue)
+![Version](https://img.shields.io/badge/version-0.5.0-blue)
 ![Framework](https://img.shields.io/badge/framework-Astro-purple)
 ![Language](https://img.shields.io/badge/language-TypeScript-green)
 ![Platform](https://img.shields.io/badge/platform-Web-orange)
@@ -11,7 +11,7 @@ developed with Astro, TypeScript and modular CSS.
 ## Overview
 
 The project focuses on transforming an existing website
-into a maintanable, component-based architecture with
+into a maintainable, component-based architecture with
 an emphasis on performance, accessibility and reliability.
 
 ## Features
@@ -53,7 +53,7 @@ an emphasis on performance, accessibility and reliability.
 - Reusable scroll-triggered animations.
 - Subtle desktop image parallax.
 - Reduced-motion preference support.
-- Frame-scheduled scroll updated.
+- Frame-scheduled scroll updates.
 
 ### Visual Refinement and Accessibility
 
@@ -63,10 +63,33 @@ an emphasis on performance, accessibility and reliability.
 - Navigation fallback without JavaScript.
 - Accessible skip-to-content link.
 - Improved keyboard navigation.
-- Responsible layout validation.
+- Responsive layout validation.
 - Color contrast review.
 - Custom SVG favicon.
 - Typography and spacing refinements.
+
+### Search Engine Optimization
+
+- Centralized site metadata.
+- Local service area information.
+- Open Graph and Twitter metadata.
+- JSON-LD structured data.
+- Conditional canonical URLs.
+- Automatic XML sitemap generation.
+- Dynamic robots.txt generation.
+- Configurable search engine indexing.
+
+### Privacy and Security
+
+- Explicit consent before loading YouTube players.
+- External player dismissal and thumbnail restoration.
+- Conditional assessment questionnaire integration.
+- Reusable legal page layout.
+- Draft legal notice, privacy and cookie policies.
+- Hash-based Content Security Policy.
+- Restricted external resource loading.
+- HTTP security headers in local preview.
+- Documented dependency security findings.
 
 ## Technology Stack
 
@@ -93,19 +116,43 @@ npm ci
 
 ## Configuration
 
-The project uses environment variables for contact
-configuration.
+### Environment Variables
 
-On a fresh installation, create a local `.env` file
-from the provided `.env.example` template.
+Create a local `.env` file from the provided
+`.env.example` template to configure the contact number.
 
 | Variable | Description |
 | PUBLIC_WHATSAPP_NUMBER | International WhatsApp number using digits only |
+| SITE_URL | Optional production HTTPS origin |
+
+`PUBLIC_WHATSAPP_NUMBER` is read from the project
+environment file.
+
+`SITE_URL` must be configured as a system environment
+variable or through the hosting platform's build environment.
 
 The local environment file is excluded from Git.
 
 The configured contact number is public information
 and is included in the generated contact links.
+
+### Website Configuration
+
+| File | Purpose |
+|------|---------|
+| src/data/site.ts | Site metadata and indexing policy |
+| src/data/structured-data.ts | JSON-LD structured data |
+| src/data/contact.ts | Contact messages and WhatsApp links |
+| src/data/assessment.ts | Assessment questionnaire configuration |
+| astro.config.mjs | Astro, sitemap and security configuration |
+
+Search engine indexing and the assessment questionnaire
+remain disable during private development.
+
+The production domain has not been configured yet.
+
+Additional SEO configuration details are available in
+the [SEO Documentation](docs/seo-configuration.md).
 
 ## Usage
 
@@ -139,7 +186,10 @@ npm run preview
 alejandro-moreno-web/
 ├── docs/
 │   ├── accessibility-review.md
-│   └── dependency-audit.md
+│   ├── dependency-audit.md
+│   ├── privacy-review.md
+│   ├── security.md
+│   └── seo-configuration.md
 ├── public/
 │   └── favicon.svg
 ├── src/
@@ -168,17 +218,25 @@ alejandro-moreno-web/
 │   │   ├── Testimonials.astro
 │   │   └── VideoEmbed.astro
 │   ├── data/
+│   │   ├── assessment.ts
 │   │   ├── contact.ts
 │   │   ├── method.ts
 │   │   ├── navigation.ts
 │   │   ├── plans.ts
 │   │   ├── problems.ts
 │   │   ├── services.ts
+│   │   ├── site.ts
+│   │   ├── structured-data.ts
 │   │   └── testimonials.ts
 │   ├── layouts/
-│   │   └── BaseLayout.astro
+│   │   ├── BaseLayout.astro
+│   │   └── LegalLayout.astro
 │   ├── pages/
-│   │   └── index.astro
+│   │   ├── aviso-legal.astro
+│   │   ├── cookies.astro
+│   │   ├── index.astro
+│   │   ├── privacidad.astro
+│   │   └── robots.txt.ts
 │   ├── scripts/
 │   │   ├── navigation.ts
 │   │   ├── parallax.ts
@@ -191,6 +249,7 @@ alejandro-moreno-web/
 │   └── env.d.ts
 ├── .env.example
 ├── .gitignore
+├── astro.config.mjs
 ├── package-lock.json
 ├── package.json
 ├── tsconfig.json
@@ -199,20 +258,33 @@ alejandro-moreno-web/
 
 ## Security and Limitations
 
+Security controls are documented in the
+[Security Documentation](docs/security.md).
+
 Dependency audit findings are documented in the
 [Dependency Audit](docs/dependency-audit.md).
 
-External video content is loaded after user interaction.
-Video thumbnails are hosted locally.
+External video content requires explicit consent
+before the embedded player is loaded.
+
+Video thumbnails and typography are hosted locally.
+
+Privacy controls and pending production requirements
+are documented in the
+[Privacy Review](docs/privacy-review.md).
 
 Manual accessibility validation is documented in the
-[Accessbility Review](docs/accessibility-review.md)
+[Accessibility Review](docs/accessibility-review.md)
 
 The review does not constitute a complete WCAG
 compliance assessment.
 
-SEO, privacy, dependency security review and automated
-accessibility testing remain pending.
+The production domain, hosting configuration,
+outstanding dependency vulnerabilities and legal
+requirements must be reviewed before deployment.
+
+HTTP security headers have been validated locally
+and must be configured on the production plaform.
 
 The current version is not intended for production
 deployment.
@@ -239,11 +311,23 @@ deployment.
 - [x] Responsive design and manual accessibility validation.
 - [x] Progressive enhancement.
 - [x] Custom favicon.
+- [x] Technical SEO foundation.
+- [x] Centralized metadata and structured data.
+- [x] Conditional sitemap and robots.txt generation.
+- [x] Draft legal pages.
+- [x] External video consent mechanism.
+- [x] Conditional assessment questionnaire integration.
+- [x] Content Security Policy.
+- [x] Local HTTP security header validation.
+- [x] SEO, privacy and security documentation.
 - [ ] Automated accessibility testing.
-- [ ] SEO and security improvements.
-- [ ] Automated testing.
+- [ ] Automated functional testing.
+- [ ] Performance testing.
 - [ ] Continuous integration.
-- [ ] Technical documentation.
+- [ ] Final technical documentation.
+- [ ] Dependency vulnerability remediation.
+- [ ] Final legal and privacy review.
+- [ ] Domain and hosting configuration.
 - [ ] Production deployment.
 
 ## Author
