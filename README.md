@@ -99,6 +99,7 @@ an emphasis on performance, accessibility and reliability.
 - Node.js and npm.
 - Fontsource.
 - Git.
+- Vercel (private staging).
 
 ## Requirements
 
@@ -180,6 +181,19 @@ Preview the production build:
 npm run preview
 ```
 
+## Deployment
+
+The website is deployed to a private Vercel staging
+environment for development and client review.
+
+Deployments are integrated with the GitHub repository.
+
+Public access and search engine indexing remain
+restricted during development.
+
+For configuration and deployment details, see the
+[Deployment Documentation](docs/deployment.md).
+
 ## Project Structure
 
 ```text
@@ -187,6 +201,7 @@ alejandro-moreno-web/
 ├── docs/
 │   ├── accessibility-review.md
 │   ├── dependency-audit.md
+│   ├── deployment.md
 │   ├── privacy-review.md
 │   ├── security.md
 │   └── seo-configuration.md
@@ -253,7 +268,8 @@ alejandro-moreno-web/
 ├── package-lock.json
 ├── package.json
 ├── tsconfig.json
-└── README.md
+├── README.md
+└── vercel.json
 ```
 
 ## Security and Limitations
@@ -320,6 +336,8 @@ deployment.
 - [x] Content Security Policy.
 - [x] Local HTTP security header validation.
 - [x] SEO, privacy and security documentation.
+- [x] Protected Vercel staging deployment.
+- [x] Staging security header validation.
 - [ ] Automated accessibility testing.
 - [ ] Automated functional testing.
 - [ ] Performance testing.
