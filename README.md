@@ -1,9 +1,10 @@
 # Alejandro Moreno Web
 
-![Version](https://img.shields.io/badge/version-0.5.0-blue)
+![Version](https://img.shields.io/badge/version-0.6.0-blue)
 ![Framework](https://img.shields.io/badge/framework-Astro-purple)
 ![Language](https://img.shields.io/badge/language-TypeScript-green)
 ![Platform](https://img.shields.io/badge/platform-Web-orange)
+![Tests](https://img.shields.io/badge/tests-54%20passed-brightgreen)
 
 A modern website for a personal training business,
 developed with Astro, TypeScript and modular CSS.
@@ -91,6 +92,18 @@ an emphasis on performance, accessibility and reliability.
 - HTTP security headers in local preview.
 - Documented dependency security findings.
 
+### Automated Testing and Quality Assurance
+
+- End-to-end testing with Playwright.
+- Chromium and Firefox compatibility testing.
+- Automated accessibility validation with axe-core.
+- Responsive layout regression testing.
+- Security, privacy and SEO regression testing.
+- 27 test cases and 54 test executions.
+- Lighthouse performance auditing.
+- Mobile layout stability optimization.
+- GitHub Actions continuous integration workflow.
+
 ## Technology Stack
 
 - Astro.
@@ -100,6 +113,10 @@ an emphasis on performance, accessibility and reliability.
 - Fontsource.
 - Git.
 - Vercel (private staging).
+- Playwright.
+- axe-core.
+- Lighthouse.
+- GitHub Actions.
 
 ## Requirements
 
@@ -123,6 +140,7 @@ Create a local `.env` file from the provided
 `.env.example` template to configure the contact number.
 
 | Variable | Description |
+|----------|-------------|
 | PUBLIC_WHATSAPP_NUMBER | International WhatsApp number using digits only |
 | SITE_URL | Optional production HTTPS origin |
 
@@ -148,7 +166,7 @@ and is included in the generated contact links.
 | astro.config.mjs | Astro, sitemap and security configuration |
 
 Search engine indexing and the assessment questionnaire
-remain disable during private development.
+remain disabled during private development.
 
 The production domain has not been configured yet.
 
@@ -181,6 +199,58 @@ Preview the production build:
 npm run preview
 ```
 
+## Testing and Performance
+
+Install the required Playwright browsers:
+
+```bash
+npx playwright install chromium firefox
+```
+
+Run the automated test suite:
+
+```bash
+npm run test:e2e
+```
+
+Open the HTML test report:
+
+```bash
+npx playwright show-report
+```
+
+### Automated Validation
+
+| Validation | Result |
+|------------|--------|
+| Static analysis | 53 files checked |
+| Errors | 0 |
+| Warnings | 0 |
+| Test cases | 27 |
+| Test executions | 54 passed |
+| Browsers | Chromium and Firefox |
+
+### Lighthouse Results
+
+| Category | Mobile Score |
+|----------|-------------:|
+| Performance | 100 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+| SEO | 66 |
+
+The Cumulative Layout Shift was reduced from 0.196
+to 0.018 by optimizing mobile navigation initialization.
+
+Results were obteined from a local production build
+on December 23, 2026.
+
+The SEO score is intentionally affected by the noindex
+directive used during pre-production development.
+
+See the [Testing Documentation](docs/testing.md)
+for test coverage, validation results and limitations.
+
 ## Deployment
 
 The website is deployed to a private Vercel staging
@@ -198,13 +268,17 @@ For configuration and deployment details, see the
 
 ```text
 alejandro-moreno-web/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── docs/
 │   ├── accessibility-review.md
 │   ├── dependency-audit.md
 │   ├── deployment.md
 │   ├── privacy-review.md
 │   ├── security.md
-│   └── seo-configuration.md
+│   ├── seo-configuration.md
+│   └── testing.md
 ├── public/
 │   └── favicon.svg
 ├── src/
@@ -262,11 +336,24 @@ alejandro-moreno-web/
 │   │   ├── animations.css
 │   │   └── global.css
 │   └── env.d.ts
+├── tests/
+│   └── e2e/
+│       ├── accessibility.spec.ts
+│       ├── contact.spec.ts
+│       ├── home.spec.ts
+│       ├── legal-pages.spec.ts
+│       ├── navigation.spec.ts
+│       ├── progressive-enhancement.spec.ts
+│       ├── responsive.spec.ts
+│       ├── security.spec.ts
+│       ├── seo.spec.ts
+│       └── video-consent.spec.ts
 ├── .env.example
 ├── .gitignore
 ├── astro.config.mjs
 ├── package-lock.json
 ├── package.json
+├── playwright.config.ts
 ├── tsconfig.json
 ├── README.md
 └── vercel.json
@@ -300,7 +387,7 @@ outstanding dependency vulnerabilities and legal
 requirements must be reviewed before deployment.
 
 HTTP security headers have been validated locally
-and must be configured on the production plaform.
+and must be configured on the production platform.
 
 The current version is not intended for production
 deployment.
@@ -320,7 +407,7 @@ deployment.
 - [x] Image optimization.
 - [x] Click-to-load video integration.
 - [x] Interactive functionality and animations.
-- [x] Reading progress and active session navigation.
+- [x] Reading progress and active section navigation.
 - [x] Scroll-triggered animations and image parallax.
 - [x] Visual refinement.
 - [x] Redesigned video preview.
@@ -338,10 +425,13 @@ deployment.
 - [x] SEO, privacy and security documentation.
 - [x] Protected Vercel staging deployment.
 - [x] Staging security header validation.
-- [ ] Automated accessibility testing.
-- [ ] Automated functional testing.
-- [ ] Performance testing.
-- [ ] Continuous integration.
+- [X] Automated accessibility testing.
+- [x] Automated functional testing.
+- [x] Performance testing.
+- [x] Mobile layout stability optimization.
+- [x] Testing and performance documentation.
+- [x] Continuous integration workflow configuration.
+- [x] Continuous integration verification.
 - [ ] Final technical documentation.
 - [ ] Dependency vulnerability remediation.
 - [ ] Final legal and privacy review.
