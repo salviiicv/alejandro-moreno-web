@@ -1,6 +1,6 @@
 # Alejandro Moreno Web
 
-![Version](https://img.shields.io/badge/version-0.6.0-blue)
+![Version](https://img.shields.io/badge/version-0.7.0-blue)
 ![Framework](https://img.shields.io/badge/framework-Astro-purple)
 ![Language](https://img.shields.io/badge/language-TypeScript-green)
 ![Platform](https://img.shields.io/badge/platform-Web-orange)
@@ -275,9 +275,13 @@ alejandro-moreno-web/
 │   ├── accessibility-review.md
 │   ├── dependency-audit.md
 │   ├── deployment.md
+│   ├── handover.md
+│   ├── maintenance.md
 │   ├── privacy-review.md
+│   ├── production-deployment.md
 │   ├── security.md
 │   ├── seo-configuration.md
+│   ├── technical-documentation.md
 │   └── testing.md
 ├── public/
 │   └── favicon.svg
@@ -392,6 +396,20 @@ and must be configured on the production platform.
 The current version is not intended for production
 deployment.
 
+## Technical Documentation
+
+- [Technical Documentation](docs/technical-documentation.md)
+- [Maintenance Guide](docs/maintenance.md)
+- [Production Deployment Guide](docs/production-deployment.md)
+- [Project Handover](docs/handover.md)
+
+## Project Status
+
+Development completed for protected staging and
+client handover.
+
+Public production deployment remains pending.
+
 ## Roadmap
 
 - [x] Astro project initialization.
@@ -432,7 +450,7 @@ deployment.
 - [x] Testing and performance documentation.
 - [x] Continuous integration workflow configuration.
 - [x] Continuous integration verification.
-- [ ] Final technical documentation.
+- [x] Final technical documentation.
 - [ ] Dependency vulnerability remediation.
 - [ ] Final legal and privacy review.
 - [ ] Domain and hosting configuration.
@@ -448,5 +466,10 @@ Systems and Network Administration (ASIR) student.
 
 ## License
 
-Public redistribution and licensing of client-specific
-content and assets are subject to permission.
+This repository is intended for portfolio and
+technical reference purposes.
+
+No open-source license is granted.
+
+Client-specific content and assets remain subject
+to their respective rights and permissions.
